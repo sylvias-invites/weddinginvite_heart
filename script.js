@@ -225,3 +225,63 @@ function openDetails() {
         contentScreen.classList.add("active");
     }
 }
+
+// ==========================================
+// ODPOČET DO SVATBY (2. 7. 2027 12:00)
+// ==========================================
+const targetDate = new Date("2027-07-02T12:00:00").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance < 0) {
+        const countdownEl = document.getElementById("countdown");
+        if (countdownEl) countdownEl.innerHTML = "<p>Dnes je náš velký den!</p>";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    const elDays = document.getElementById("days");
+    const elHours = document.getElementById("hours");
+    const elMinutes = document.getElementById("minutes");
+    const elSeconds = document.getElementById("seconds");
+
+    if (elDays) elDays.innerText = days;
+    if (elHours) elHours.innerText = hours;
+    if (elMinutes) elMinutes.innerText = minutes;
+    if (elSeconds) elSeconds.innerText = seconds;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ==========================================
+// OBSLUHA RSVP FORMULÁŘE
+// ==========================================
+const rsvpForm = document.getElementById("rsvp-form");
+if (rsvpForm) {
+    rsvpForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+        const name = document.getElementById("guest-name").value;
+        const msg = document.getElementById("rsvp-message");
+        
+        // Zde můžete v budoucnu napojit odesílání např. přes Formspree nebo Google Sheets
+        msg.innerText = `Děkujeme, ${name}! Vaše odpověď byla zaznamenána.`;
+        rsvpForm.reset();
+    });
+}
+
+
+// ==========================================
+// ROZBALOVACÍ MENU (NAVIGACE)
+// ==========================================
+function toggleMenu() {
+    const menu = document.getElementById("side-menu");
+    if (menu) {
+        menu.classList.toggle("active");
+    }
