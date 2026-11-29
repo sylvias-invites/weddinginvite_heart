@@ -2,8 +2,7 @@
    1. ZÁKLADNÍ NASTAVENÍ A BAREVNOST
    ========================================== */
 :root {
-    --bg-color: #FBF9F3;
-    --text-color: #4a4a4a;
+    --text-color: #000000;
     --accent-color: #000000;
     --font-heading: 'Great Vibes', cursive;
     --font-body: 'Montserrat', sans-serif;
@@ -163,13 +162,11 @@ body {
     display: none;
     opacity: 0;
     transition: opacity 0.8s ease;
-    max-width: 650px;
-    width: 90%;
-    margin: 40px auto;
-    padding: 40px 20px;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    max-width: 600px;
+    width: 92%;
+    margin: 30px auto 60px auto;
+    padding: 20px 15px;
+    background: transparent;
 }
 
 .content-screen.active {
@@ -177,73 +174,374 @@ body {
     opacity: 1;
 }
 
+
+.mini-heart {
+    width: 38px;
+    height: auto;
+}
+
 .content-subtitle {
     font-family: var(--font-heading);
-    font-size: 3rem;
+    font-size: 3.1rem;
+    line-height: 1.2;
     color: var(--accent-color);
-    margin-bottom: 20px;
+    margin-bottom: 35px;
+    font-weight: normal;
+}
+
+.section-script-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--accent-color);
+    font-weight: normal;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.section-serif-title {
+    font-family: var(--font-serif);
+    font-size: 2.1rem;
+    color: var(--text-color);
+    font-weight: normal;
+    margin-bottom: 30px;
 }
 
 .content-text {
-    font-size: 1rem;
-    line-height: 1.8;
-    margin-bottom: 30px;
-    color: #555;
-}
-
-.details-box {
-    border-top: 1px solid #eee;
-    border-bottom: 1px solid #eee;
-    padding: 25px 0;
-    margin: 25px 0;
-}
-
-.details-item {
-    margin: 10px 0;
     font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-color);
+    max-width: 460px;
+    margin: 0 auto;
 }
 
-.details-item strong {
+/* Odpočet */
+.countdown-section {
+    margin: 35px 0 50px 0;
+}
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 10px; /* Pokud chcete úplně ostré rohy bez zaoblení, změňte na 0 */
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+}
+
+.time-box span {
+    font-family: var(--font-serif);
+    font-size: 1.4rem; /* Zmenšeno, aby se číslo s rezervou vešlo do čtverce */
+    font-weight: 700;
+    color: var(--accent-color);
+    line-height: 1.1;
+}
+
+.time-box small {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #666;
+    margin-top: 2px;
+}
+
+
+/* ==========================================
+   4. ČASOVÁ OSA (SVATEBNÍ PROGRAM)
+   ========================================== */
+.program-section {
+    margin: 50px 0;
+}
+
+.timeline {
+    position: relative;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 10px 0;
+}
+
+/* Středová svislá čára */
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    background-color: #000000;
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 12px 22px;
+}
+
+.timeline-item.left {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item.right {
+    left: 50%;
+    text-align: left;
+}
+
+/* Vodorovná čárka ke středu */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    width: 14px;
+    height: 2px;
+    background-color: #666;
+}
+
+.timeline-item.left::after {
+    right: 0;
+}
+
+.timeline-item.right::after {
+    left: 0;
+}
+
+.timeline-item .time {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.timeline-item .event {
+    font-size: 1rem;
+    color: #000000;
+    line-height: 1.3;
+}
+
+/* ==========================================
+   5. INFORMAČNÍ SEKCE A DRESSCODE
+   ========================================== */
+.info-section {
+    margin: 45px 0;
+}
+
+.color-palette {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.color-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================
+   6. RSVP FORMULÁŘ
+   ========================================== */
+.rsvp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 20px auto 0 auto;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.7);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--text-color);
+    outline: none;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+    border-color: #000000;
+    background-color: #ffffff;
+}
+
+.submit-btn {
+    margin-top: 8px;
+    padding: 12px 28px;
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+    border-radius: 25px;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.rsvp-message {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2e6f40;
+}
+
+/* ==========================================
+   PEVNÁ HORNÍ LIŠTA (NAVBAR)
+   ========================================== */
+.top-header-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: rgba(255, 243, 252, 0.95);
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+/* Tlačítko menu v liště */
+.menu-toggle-btn {
+    position: static; /* Zrušíme fixed, nyní je součástí lišty */
+    width: 40px;
+    height: 40px;
+    background-color: #f7d6e0;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease;
+}
+
+.menu-toggle-btn:hover {
+    background-color: #f0c2d2;
+}
+
+.menu-toggle-btn span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: #4a4a4a;
+    border-radius: 2px;
+}
+
+/* Iniciály a datum uvnitř horní lišty */
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--accent-color);
+}
+
+.header-brand .mini-heart {
+    width: 24px;
+    height: auto;
+}
+
+/* Odsazení obsahu vnitřní stránky, aby ho lišta nepřekrývala */
+.content-screen {
+    padding-top: 70px !important;
+}
+
+
+/* Vysouvací panel menu */
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -280px; /* Standardně schované mimo obrazovku vlevo */
+    width: 260px;
+    height: 100%;
+    background-color: #ffffff;
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.1);
+    z-index: 1100;
+    padding: 30px 20px;
+    transition: left 0.35s ease;
+    text-align: left;
+}
+
+.side-menu.active {
+    left: 0; /* Vysunutí na obrazovku */
+}
+
+.close-menu {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
     color: var(--text-color);
 }
 
-/* Postavička kočičky dole na obrazovce */
-.pixel-cat {
-    position: fixed;
-    bottom: 5px; /* Vzdálenost od spodního okraje */
-    left: -60px; /* Začíná schovaná vlevo mimo obrazovku */
-    width: 45px;  /* Velikost kočičky */
-    height: auto;
-    z-index: 999;
-    pointer-events: none; /* Umožní klikat přes kočičku */
-    image-rendering: pixelated; /* Zachová ostré pixely */
-    
-    /* Plynulý přechod zlevna doprava a zpět */
-    animation: walkAcross 16s linear infinite;
+.side-menu h3 {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    color: var(--accent-color);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
 }
 
-/* Animace pohybu a otáčení postavičky */
-@keyframes walkAcross {
-    0% {
-        left: -60px;
-        transform: scaleX(1); /* Jde doprava */
-    }
-    45% {
-        left: 100vw;
-        transform: scaleX(1);
-    }
-    50% {
-        left: 100vw;
-        transform: scaleX(-1); /* Otočí postavičku čumákem doleva */
-    }
-    95% {
-        left: -60px;
-        transform: scaleX(-1); /* Jde zpátky doleva */
-    }
-    100% {
-        left: -60px;
-        transform: scaleX(1);
-    }
+.side-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
+.side-menu ul li {
+    margin: 15px 0;
+}
+
+.side-menu ul li a {
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: color 0.2s ease;
+    display: block;
+}
+
+.side-menu ul li a:hover {
+    color: #b87a8e;
+}
 
