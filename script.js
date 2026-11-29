@@ -285,3 +285,4 @@ function toggleMenu() {
     if (menu) {
         menu.classList.toggle("active");
     }
+}
