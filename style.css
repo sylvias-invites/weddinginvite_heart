@@ -423,6 +423,8 @@ body {
     height: 60px;
     background-image: url("background.png");
     background-size: cover;
+    background-position: center; /* Přidáno pro středové zarovnání */
+    background-attachment: fixed;
     backdrop-filter: blur(5px);
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     display: flex;
