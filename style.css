@@ -215,6 +215,27 @@ body {
     margin: 0 auto;
 }
 
+   .info-block {
+    width: 100%;
+    margin-bottom: 36px;
+}
+
+.section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 4.5vw, 2.4rem);
+    font-weight: 400;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+}
+
+.story-text {
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 540px;
+    margin: 0 auto 28px;
+}
+
 /* Odpočet */
 .countdown-section {
     margin: 35px 0 50px 0;
